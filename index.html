@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Array Sorting</title>
+</head>
+<body>
+    <h1>Array Sorting Program</h1>
+    <input type="number" id="inputValue">
+
+    <button onclick="addValue()">Add</button>
+    <button onclick="sortArray()">Sort</button>
+
+    <h3>Original Array:</h3>
+    <div id="original"></div>
+    <h3>Sorted Array:</h3>
+    <div id="sorted"></div>
+    <h3>Index and Value Before Sorting:</h3>
+    <div id="before"></div>
+    <h3>Index and Value After Sorting:</h3>
+    <div id="after"></div>
+
+    <script>
+        let numbers = [];
+        function addValue() {
+            let value = Number(document.getElementById("inputValue").value);
+            numbers.push(value);
+            document.getElementById("inputValue").value = "";
+            displayOriginal();
+        }
+
+        function displayOriginal() {
+
+            document.getElementById("original").innerHTML =
+                numbers.join(", ");
+        }
+
+        function sortArray() {
+            let before = "";
+            for (let i = 0; i < numbers.length; i++) {
+                before += "Index " + i + " = " + numbers[i] + "<br>";
+            }
+
+            document.getElementById("before").innerHTML = before;
+            for (let i = 0; i < numbers.length - 1; i++) {
+                for (let j = 0; j < numbers.length - 1; j++) {
+                    if (numbers[j] > numbers[j + 1]) {
+                        let temp = numbers[j];
+                        numbers[j] = numbers[j + 1];
+                        numbers[j + 1] = temp;
+                    }
+                }
+            }
+
+            document.getElementById("sorted").innerHTML =
+                numbers.join(", ");
+            let after = "";
+            for (let i = 0; i < numbers.length; i++) {
+                after += "Index " + i + " = " + numbers[i] + "<br>";
+            }
+
+            document.getElementById("after").innerHTML = after;
+        }
+</script>
+</body>
+</html>
